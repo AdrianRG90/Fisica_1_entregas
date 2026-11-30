@@ -1,0 +1,180 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper,fleqn]{article}
+
+\usepackage{fontspec}
+\setmainfont{Calibri}
+\usepackage[spanish,es-noshorthands]{babel}
+
+\usepackage{amsmath}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker = {.}}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\mathindent}{2em}
+\pagestyle{empty}
+
+\newenvironment{bloque}
+  {\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\topsep}{0.2em}}\item[]}
+  {\end{list}}
+
+\begin{document}
+
+% ===================== Principio portada =====================
+\begin{titlepage}
+  \centering
+  \vspace*{1cm}
+  {\Huge\bfseries \underline{Física 1}\par}
+  \vfill
+  {\huge\bfseries Actividad 1\par}
+  \vspace{0.4cm}
+  {\Large Resolución de problemas de cinemática y dinámica\par}
+  \vspace{0.5cm}
+  {\Large 29-11-2026\par}
+  \vfill
+  \begin{tabular}{@{}ll}
+    \textbf{Nombre:}      & Adrián Rodríguez Gregorio \\[4pt]
+    \textbf{Repositorio:} & \url{https://github.com/AdrianRG90/Fisica_1_entregas} \\
+  \end{tabular}
+  \vspace*{2cm}
+\end{titlepage}
+% ======================= Fin portada =======================
+
+\textbf{1)}
+
+La primera se suelta desde 5 m de altura y cae, la segunda se lanza desde el suelo a 10 m en horizontal:
+\begin{alignat*}{2}
+  h &= \qty{5}{m}       &\qquad& \text{altura de la grúa} \\
+  d &= \qty{10}{m}      &&       \text{distancia en horizontal} \\
+  g &= \qty{9.8}{m/s^2} &&       \text{gravedad}
+\end{alignat*}
+
+La primera pieza cae y va acelerando por la gravedad. Pongo el origen donde se lanza la segunda pieza, así que su altura es esta:
+\begin{align*}
+  y_1 &= h - \tfrac{1}{2}\, g\, t^{2} \\
+  y_1 &= 5 - \tfrac{1}{2} \cdot 9.8\, t^{2} = 5 - 4.9\,t^{2} \\
+  0 &= 5 - 4.9\,t^{2} \\
+  t^{2} &= \frac{5}{4.9} = \qty{1.0204}{s^2} \\
+  t &\approx \qty{1.01}{s}
+\end{align*}
+
+La segunda pieza hace una parábola. En horizontal va siempre a la misma velocidad, así que en esos $\qty{1.01}{s}$ tiene que recorrer los 10 m:
+\begin{align*}
+  x_2 &= v_x\, t \\
+  10 &= v_x \cdot 1.01 \\
+  v_x &= \frac{10}{1.01} \approx \qty{9.90}{m/s}
+\end{align*}
+
+En vertical le afecta la gravedad igual que a la primera y tocan el suelo a la vez:
+\begin{align*}
+  y_2 &= v_y\, t - 4.9\,t^{2} \\
+  0 &= v_y \cdot 1.01 - 4.9 \cdot 1.01^{2} \\
+  v_y &= 4.9 \cdot 1.01 \approx \qty{4.95}{m/s}
+\end{align*}
+
+Con las dos velocidades saco la parabola:
+\begin{align*}
+  \tan\theta &= \frac{v_y}{v_x} = \frac{4.95}{9.90} = 0.5 \\
+  \theta &= \arctan 0.5 \approx \ang{26.57}
+\end{align*}
+
+Los errores los calculo suponiendo que grua y lanzador se sincronizan a la perfección y que no hay margen de error. El error es solo a nivel de decimales $\varepsilon = x_m - x_{\text{ref}}$ y $\varepsilon_{\text{rel}} = |\varepsilon| / |x_{\text{ref}}|$:
+\begin{alignat*}{2}
+  t:\;      & \varepsilon = 1.01 - 1.01015 = \qty{-0.00015}{s} &\qquad& \varepsilon_{\text{rel}} \approx \qty{0.015}{\percent} \\
+  \theta:\; & \varepsilon = 26.57 - 26.565 = \ang{0.005}       &&       \varepsilon_{\text{rel}} \approx \qty{0.019}{\percent}
+\end{alignat*}
+
+La primera pieza tarda $\qty{1.01}{s}$ en caer y el lanzador tiene que estar a $\ang{26.57}$ de la horizontal. El 0.5 es justo $5/10$, la altura entre la distancia.
+
+\bigskip
+
+\textbf{2)}
+
+El avión va en línea recta a 900 km/h y a 8400 m de altura. Primero paso la velocidad a m/s por homogeneidad:
+\begin{alignat*}{2}
+  h &= \qty{8400}{m}    &\qquad& \text{altura del avión} \\
+  v &= \qty{900}{km/h} = \frac{900 \cdot 1000}{3600} = \qty{250}{m/s} && \text{velocidad del avión} \\
+  g &= \qty{9.8}{m/s^2} &&       \text{gravedad}
+\end{alignat*}
+
+\textbf{a) Distancia horizontal a la que suelta las bombas.}
+Cuando el avión suelta la bomba, esta sigue moviéndose en horizontal en la misma dirección y a la misma velocidad que el avión. Eso le suma distancia, pero el tiempo de caída es el mismo que si cayera recta:
+\begin{align*}
+  y &= h - \tfrac{1}{2}\, g\, t^{2} \\
+  0 &= 8400 - \tfrac{1}{2} \cdot 9.8\, t^{2} = 8400 - 4.9\,t^{2} \\
+  t^{2} &= \frac{8400}{4.9} = \qty{1714.29}{s^2} \\
+  t &\approx \qty{41.40}{s}
+\end{align*}
+En esos $\qty{41.40}{s}$ la bomba avanza en horizontal 10350m.
+\begin{align*}
+  x &= v\, t = 250 \cdot 41.40 = \qty{10350}{m}
+\end{align*}
+
+\textbf{b) Tiempo antes de sobrevolar el objetivo.}
+La bomba va a la misma velocidad horizontal que el avión, así que siempre está justo debajo de él. Cuando la bomba llega al objetivo, el avión pasa por encima: $t = \qty{41.40}{s}$.
+
+\textbf{c) ¿Puede ser derribado?}
+Mirando hasta qué altura llega un proyectil disparado con el ángulo máximo, $\ang{60}$. Solo me hace falta la velocidad vertical, y arriba del todo esa velocidad es 0:
+\begin{align*}
+  v_y &= 600 \cdot \sin 60^{\circ} \approx \qty{519.6}{m/s} \\
+  h_{\text{máx}} &= \frac{v_y^{2}}{2g} = \frac{519.6^{2}}{2 \cdot 9.8} \approx \qty{13776}{m}
+\end{align*}
+Llega a $\qty{13776}{m}$, más alto que los $\qty{8400}{m}$ del avión, así que sí lo pueden alcanzar.
+
+Errores por redondear el tiempo de caída, con $\varepsilon = x_m - x_{\text{ref}}$ y $\varepsilon_{\text{rel}} = |\varepsilon| / |x_{\text{ref}}|$:
+\begin{alignat*}{2}
+  t:\; & \varepsilon = 41.40 - 41.404 = \qty{-0.004}{s} &\qquad& \varepsilon_{\text{rel}} \approx \qty{0.0095}{\percent} \\
+  x:\; & \varepsilon = 10350 - 10351 = \qty{-1}{m}       &&       \varepsilon_{\text{rel}} \approx \qty{0.0095}{\percent}
+\end{alignat*}
+
+Respuestas:
+\begin{itemize}
+  \item a) Distancia horizontal a la que suelta las bombas: $\qty{10350}{m}$.
+  \item b) Tiempo antes de sobrevolar el objetivo: $\qty{41.40}{s}$.
+  \item c) ¿Puede ser derribado? Sí.
+\end{itemize}
+
+\bigskip
+
+\textbf{3)}
+
+\textbf{a) Móvil en reposo sobre una mesa.}
+El acelerómetro marca entre $\qty{0.01}{m/s^2}$ y $\qty{0.03}{m/s^2}$, prácticamente 0, porque el móvil está quieto. Que no salga 0 exacto se debe a la vibración del portátil sobre la mesa.
+
+\textbf{b) Móvil en caída libre sobre la silla.}
+El valor máximo que marca el acelerómetro es de unos $\qty{65}{m/s^2}$. Ese máximo no es de la caída, sino del golpe contra la silla, que influye en la medida: el móvil pasa de ir cayendo a pararse de golpe en muy poco tiempo. Mientras cae, antes del golpe, marca unos $\qty{10}{m/s^2}$, que es la aceleración de la gravedad.
+
+\textbf{c) Gravedad en la estación espacial.}
+La gravedad baja con el cuadrado de la distancia al centro de la Tierra. La estación está a $6371 + 400 = \qty{6771}{km}$ del centro:
+\begin{align*}
+  g_{\text{EEI}} = 9.8 \cdot \left( \frac{6371}{6771} \right)^{2} \approx \qty{8.68}{m/s^2}
+\end{align*}
+
+\textbf{d) ¿Qué aceleración sienten los astronautas?}
+Ninguna, sienten 0. La estación y los astronautas caen todos a la vez hacia la Tierra con $\qty{8.68}{m/s^2}$, igual que el móvil cuando lo soltaba sobre la silla. No llegan a chocar porque van tan rápido en horizontal que, mientras caen, la Tierra se curva por debajo y nunca llegan al suelo. Como caen todos juntos, no hay ningún suelo que los empuje, y por eso flotan.
+
+\bigskip
+
+\textbf{4)}
+
+% ================ Principio referencias ================
+\newpage
+\begin{center}
+  \textbf{Referencias}
+\end{center}
+
+\begin{list}{}{\setlength{\leftmargin}{1.27cm}\setlength{\itemindent}{-1.27cm}\setlength{\itemsep}{1.2em}}
+  \item Anthropic. (2026). \textit{Claude} \url{https://claude.ai}\par
+        Se ha utilizado como corrector y como apoyo en el desarrollo y maquetación del formato Latex.
+  \item The LaTeX Project. (s.f.). \textit{LaTeX} \url{https://www.latex-project.org}\par
+        Se ha utilizado para la redacción de las expresiones matemáticas y la maquetación del documento.
+\end{list}
+% ================== Fin referencias (APA 7) ==================
+
+\end{document}

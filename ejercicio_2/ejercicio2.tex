@@ -1,0 +1,77 @@
+\documentclass[12pt,a4paper,fleqn]{article}
+
+% --- Fuente e idioma ---
+\usepackage{fontspec}
+\setmainfont{Calibri}
+\usepackage[spanish,es-noshorthands]{babel}
+
+% --- Matemáticas y unidades del SI ---
+\usepackage{amsmath}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker = {.}}
+
+% --- Formato ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\mathindent}{2em}
+\pagestyle{empty}
+
+% Sangría
+\newenvironment{bloque}
+  {\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\topsep}{0.2em}}\item[]}
+  {\end{list}}
+
+\begin{document}
+\textbf{2)}
+
+El avión va en línea recta a 900 km/h y a 8400 m de altura. Primero paso la velocidad a m/s por homogeneidad:
+\begin{alignat*}{2}
+  h &= \qty{8400}{m}    &\qquad& \text{altura del avión} \\
+  v &= \qty{900}{km/h} = \frac{900 \cdot 1000}{3600} = \qty{250}{m/s} && \text{velocidad del avión} \\
+  g &= \qty{9.8}{m/s^2} &&       \text{gravedad}
+\end{alignat*}
+
+\textbf{a) Distancia horizontal a la que suelta las bombas.}
+Cuando el avión suelta la bomba, esta sigue moviéndose en horizontal en la misma dirección y a la misma velocidad que el avión. Eso le suma distancia, pero el tiempo de caída es el mismo que si cayera recta:
+\begin{align*}
+  y &= h - \tfrac{1}{2}\, g\, t^{2} \\
+  0 &= 8400 - \tfrac{1}{2} \cdot 9.8\, t^{2} = 8400 - 4.9\,t^{2} \\
+  t^{2} &= \frac{8400}{4.9} = \qty{1714.29}{s^2} \\
+  t &\approx \qty{41.40}{s}
+\end{align*}
+En esos $\qty{41.40}{s}$ la bomba avanza en horizontal 10350m.
+\begin{align*}
+  x &= v\, t = 250 \cdot 41.40 = \qty{10350}{m}
+\end{align*}
+
+\textbf{b) Tiempo antes de sobrevolar el objetivo.}
+La bomba va a la misma velocidad horizontal que el avión, así que siempre está justo debajo de él. Cuando la bomba llega al objetivo, el avión pasa por encima: $t = \qty{41.40}{s}$.
+
+\textbf{c) ¿Puede ser derribado?}
+Mirando hasta qué altura llega un proyectil disparado con el ángulo máximo, $\ang{60}$. Solo me hace falta la velocidad vertical, y arriba del todo esa velocidad es 0:
+\begin{align*}
+  v_y &= 600 \cdot \sin 60^{\circ} \approx \qty{519.6}{m/s} \\
+  h_{\text{máx}} &= \frac{v_y^{2}}{2g} = \frac{519.6^{2}}{2 \cdot 9.8} \approx \qty{13776}{m}
+\end{align*}
+Llega a $\qty{13776}{m}$, más alto que los $\qty{8400}{m}$ del avión, así que sí lo pueden alcanzar.
+
+Errores por redondear el tiempo de caída, con $\varepsilon = x_m - x_{\text{ref}}$ y $\varepsilon_{\text{rel}} = |\varepsilon| / |x_{\text{ref}}|$:
+\begin{alignat*}{2}
+  t:\; & \varepsilon = 41.40 - 41.404 = \qty{-0.004}{s} &\qquad& \varepsilon_{\text{rel}} \approx \qty{0.0095}{\percent} \\
+  x:\; & \varepsilon = 10350 - 10351 = \qty{-1}{m}       &&       \varepsilon_{\text{rel}} \approx \qty{0.0095}{\percent}
+\end{alignat*}
+
+Respuestas:
+\begin{itemize}
+  \item a) Distancia horizontal a la que suelta las bombas: $\qty{10350}{m}$.
+  \item b) Tiempo antes de sobrevolar el objetivo: $\qty{41.40}{s}$.
+  \item c) ¿Puede ser derribado? Sí.
+\end{itemize}
+
+\end{document}

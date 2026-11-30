@@ -1,0 +1,77 @@
+\documentclass[12pt,a4paper,fleqn]{article}
+
+% --- Fuente e idioma ---
+\usepackage{fontspec}
+\setmainfont{Calibri}
+\usepackage[spanish,es-noshorthands]{babel}
+
+% --- Matemáticas y unidades del SI ---
+\usepackage{amsmath}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker = {.}}
+
+% --- Formato ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\mathindent}{2em}
+\pagestyle{empty}
+
+% Sangría
+\newenvironment{bloque}
+  {\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\topsep}{0.2em}}\item[]}
+  {\end{list}}
+
+\begin{document}
+\textbf{1)}
+
+La primera se suelta desde 5 m de altura y cae, la segunda se lanza desde el suelo a 10 m en horizontal:
+\begin{alignat*}{2}
+  h &= \qty{5}{m}       &\qquad& \text{altura de la grúa} \\
+  d &= \qty{10}{m}      &&       \text{distancia en horizontal} \\
+  g &= \qty{9.8}{m/s^2} &&       \text{gravedad}
+\end{alignat*}
+
+La primera pieza cae y va acelerando por la gravedad. Pongo el origen donde se lanza la segunda pieza, así que su altura es esta:
+\begin{align*}
+  y_1 &= h - \tfrac{1}{2}\, g\, t^{2} \\
+  y_1 &= 5 - \tfrac{1}{2} \cdot 9.8\, t^{2} = 5 - 4.9\,t^{2} \\
+  0 &= 5 - 4.9\,t^{2} \\
+  t^{2} &= \frac{5}{4.9} = \qty{1.0204}{s^2} \\
+  t &\approx \qty{1.01}{s}
+\end{align*}
+
+La segunda pieza hace una parábola. En horizontal va siempre a la misma velocidad, así que en esos $\qty{1.01}{s}$ tiene que recorrer los 10 m:
+\begin{align*}
+  x_2 &= v_x\, t \\
+  10 &= v_x \cdot 1.01 \\
+  v_x &= \frac{10}{1.01} \approx \qty{9.90}{m/s}
+\end{align*}
+
+En vertical le afecta la gravedad igual que a la primera y tocan el suelo a la vez:
+\begin{align*}
+  y_2 &= v_y\, t - 4.9\,t^{2} \\
+  0 &= v_y \cdot 1.01 - 4.9 \cdot 1.01^{2} \\
+  v_y &= 4.9 \cdot 1.01 \approx \qty{4.95}{m/s}
+\end{align*}
+
+Con las dos velocidades saco la parabola:
+\begin{align*}
+  \tan\theta &= \frac{v_y}{v_x} = \frac{4.95}{9.90} = 0.5 \\
+  \theta &= \arctan 0.5 \approx \ang{26.57}
+\end{align*}
+
+Los errores los calculo suponiendo que grua y lanzador se sincronizan a la perfección y que no hay margen de error. El error es solo a nivel de decimales $\varepsilon = x_m - x_{\text{ref}}$ y $\varepsilon_{\text{rel}} = |\varepsilon| / |x_{\text{ref}}|$:
+\begin{alignat*}{2}
+  t:\;      & \varepsilon = 1.01 - 1.01015 = \qty{-0.00015}{s} &\qquad& \varepsilon_{\text{rel}} \approx \qty{0.015}{\percent} \\
+  \theta:\; & \varepsilon = 26.57 - 26.565 = \ang{0.005}       &&       \varepsilon_{\text{rel}} \approx \qty{0.019}{\percent}
+\end{alignat*}
+
+La primera pieza tarda $\qty{1.01}{s}$ en caer y el lanzador tiene que estar a $\ang{26.57}$ de la horizontal. El 0.5 es justo $5/10$, la altura entre la distancia.
+
+\end{document}

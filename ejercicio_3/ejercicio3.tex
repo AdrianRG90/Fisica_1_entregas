@@ -1,0 +1,48 @@
+\documentclass[12pt,a4paper,fleqn]{article}
+
+% --- Fuente e idioma ---
+\usepackage{fontspec}
+\setmainfont{Calibri}
+\usepackage[spanish,es-noshorthands]{babel}
+
+% --- Matemáticas y unidades del SI ---
+\usepackage{amsmath}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker = {.}}
+
+% --- Formato ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\mathindent}{2em}
+\pagestyle{empty}
+
+% Sangría
+\newenvironment{bloque}
+  {\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\topsep}{0.2em}}\item[]}
+  {\end{list}}
+
+\begin{document}
+\textbf{3)}
+
+\textbf{a) Móvil en reposo sobre una mesa.}
+El acelerómetro marca entre $\qty{0.01}{m/s^2}$ y $\qty{0.03}{m/s^2}$, prácticamente 0 pero con algo de "ruido", porque el móvil está quieto. Que no salga 0 exacto se debe a la vibración del portátil sobre la mesa.
+
+\textbf{b) Móvil en caída libre sobre la silla.}
+El valor máximo que marca el acelerómetro es de unos $\qty{40}{m/s^2}$. Ese máximo no es de la caída, sino del golpe contra la silla (que casi me deja sin móvil) el móvil pasa de ir cayendo a parar de golpe en muy poco tiempo. Antes del golpe me es muy dificil ver cuanto marca pero podemos suponer $\qty{8,9}{m/s^2}$, que es la aceleración de la gravedad.
+
+\textbf{c) Gravedad en la estación espacial.}
+La gravedad baja con el cuadrado de la distancia al centro de la Tierra. La estación está a $6371 + 400 = \qty{6771}{km}$ del centro:
+\begin{align*}
+  g_{\text{EEI}} = 9.8 \cdot \left( \frac{6371}{6771} \right)^{2} \approx \qty{8.68}{m/s^2}
+\end{align*}
+
+\textbf{d) ¿Qué aceleración sienten los astronautas?}
+Ninguna. La estación y los astronautas están en caida constante hacia la tierra, con uso de combustible solo para ajustar y mantenerse en caida.
+
+\end{document}
